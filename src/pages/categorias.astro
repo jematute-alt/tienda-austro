@@ -1,0 +1,49 @@
+---
+import Layout from "../layouts/Layout.astro";
+import ProductCard from "../components/ProductCard.astro";
+import { productos } from "../data/productos.js";
+
+const categorias = [...new Set(productos.map((p) => p.categoria))];
+---
+
+<Layout titulo="Categorías" descripcion="Productos agrupados por categoría">
+  <section class="categorias-seccion">
+    <h1>Productos por categoría</h1>
+
+    {categorias.map((categoria) => {
+      const filtrados = productos.filter((p) => p.categoria === categoria);
+      return (
+        <section class="grupo-categoria">
+          <h2>{categoria}</h2>
+          <div class="grilla">
+            {filtrados.map((producto) => <ProductCard {...producto} />)}
+          </div>
+        </section>
+      );
+    })}
+  </section>
+</Layout>
+
+<style>
+  .categorias-seccion {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+
+  .grupo-categoria {
+    margin-top: 2.2rem;
+  }
+
+  .grupo-categoria h2 {
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--paja);
+  }
+
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+</style>

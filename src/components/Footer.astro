@@ -5,6 +5,41 @@ const anio = new Date().getFullYear();
 ---
 
 <footer class="pie">
-  <p>Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
-  <p>&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+  <div class="contenedor-pie">
+    <p class="info-tienda">Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
+    <p class="derechos">&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+  </div>
 </footer>
+
+<style>
+  .pie {
+    margin-top: 4rem;
+    background: #1f1a17;
+    color: #f5efe6;
+    border-top: 3px solid #8b3a2b;
+    padding: 2rem 1.25rem;
+  }
+
+  .contenedor-pie {
+    max-width: 1120px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 0.55rem;
+  }
+
+  .info-tienda {
+    margin: 0;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #ffffff;
+  }
+
+  .derechos {
+    margin: 0;
+    font-size: 0.85rem;
+    color: #cbbba8;
+  }
+</style>
