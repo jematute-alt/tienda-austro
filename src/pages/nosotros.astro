@@ -1,0 +1,50 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Beneficio from "../components/Beneficio.astro";
+---
+
+<Layout
+  titulo="Nosotros"
+  descripcion="Conoce la propuesta de Tienda Austro y nuestro catálogo"
+>
+  <section class="nosotros">
+    <h1>Nosotros</h1>
+    <p class="intro">
+      En Tienda Austro reunimos artículos variados —desde piezas tradicionales hasta accesorios y relojería— con una presentación clara y ordenada para quienes visitan la tienda.
+    </p>
+
+    <div class="grilla beneficios-extra">
+      <Beneficio
+        icono="01"
+        titulo="Variedad en el catálogo"
+        texto="Incorporamos nuevas categorías y productos para ampliar lo que puedes explorar en la tienda."
+      />
+      <Beneficio
+        icono="02"
+        titulo="Información clara"
+        texto="Cada ficha presenta nombre, categoría, precio y descripción de forma directa."
+      />
+      <Beneficio
+        icono="03"
+        titulo="Estructura modular"
+        texto="Construimos las vistas con componentes reutilizables y una misma base visual en todo el sitio."
+      />
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .nosotros h1 {
+    margin-top: 0;
+  }
+
+  .intro {
+    max-width: 68ch;
+    color: var(--suave);
+    margin-bottom: 28px;
+  }
+
+  .beneficios-extra {
+    margin-top: 16px;
+  }
+</style>
