@@ -1,14 +1,8 @@
 ---
-// Así marcamos el enlace activo sin escribirlo a mano.
-// replace quita la "/" final: "/productos/" -> "/productos" ("/" queda igual)
-const rutaActual = Astro.url.pathname.replace(/(.+)\/$/, "$1");
+import { menuPrincipal, esActivo } from "../data/navegacion.js";
 
-const enlaces = [
-  { texto: "Inicio", href: "/" },
-  { texto: "Productos", href: "/productos" },
-  { texto: "Categorías", href: "/categorias" },
-  { texto: "Nosotros", href: "/nosotros" },
-];
+// Quita la "/" final salvo en la raíz ("/productos/" -> "/productos")
+const rutaActual = Astro.url.pathname.replace(/(.+)\/$/, "$1");
 ---
 
 <header class="encabezado">
@@ -18,25 +12,49 @@ const enlaces = [
       <span>Tienda Austro</span>
     </a>
 
-    <nav aria-label="Principal">
+    <button
+      type="button"
+      id="boton-menu"
+      class="boton-menu"
+      aria-expanded="false"
+      aria-controls="menu-principal"
+    >
+      ☰ Menú
+    </button>
+
+    <nav id="menu-principal" class="nav-principal" aria-label="Principal">
       <ul class="menu">
         {
-          enlaces.map((enlace) => (
-            <li>
-              <a
-                href={enlace.href}
-                class={rutaActual === enlace.href ? "activo" : ""}
-                aria-current={rutaActual === enlace.href ? "page" : undefined}
-              >
-                {enlace.texto}
-              </a>
-            </li>
-          ))
+          menuPrincipal.map((enlace) => {
+            const activo = esActivo(rutaActual, enlace.href);
+            return (
+              <li>
+                <a
+                  href={enlace.href}
+                  class={activo ? "activo" : ""}
+                  aria-current={activo ? "page" : undefined}
+                >
+                  {enlace.texto}
+                </a>
+              </li>
+            );
+          })
         }
       </ul>
     </nav>
   </div>
 </header>
+
+<script>
+  const boton = document.querySelector(".boton-menu");
+  const menu = document.querySelector("#menu-principal");
+
+  boton?.addEventListener("click", () => {
+    const abierto = boton.getAttribute("aria-expanded") === "true";
+    boton.setAttribute("aria-expanded", String(!abierto));
+    menu?.classList.toggle("abierto", !abierto);
+  });
+</script>
 
 <style>
   .encabezado {
@@ -74,6 +92,23 @@ const enlaces = [
     color: #8b3a2b;
   }
 
+  .boton-menu {
+    display: none;
+    background: #f5efe6;
+    color: #1f1a17;
+    border: 1px solid #e6dfd5;
+    padding: 0.45rem 0.85rem;
+    border-radius: 999px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .boton-menu:hover {
+    background: #8b3a2b;
+    color: #ffffff;
+    border-color: #8b3a2b;
+  }
+
   .menu {
     list-style: none;
     margin: 0;
@@ -102,5 +137,33 @@ const enlaces = [
     background: #8b3a2b;
     color: #ffffff;
     font-weight: 600;
+  }
+
+  @media (max-width: 640px) {
+    .boton-menu {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .nav-principal {
+      display: none;
+      width: 100%;
+      padding-top: 0.5rem;
+    }
+
+    .nav-principal.abierto {
+      display: block;
+    }
+
+    .menu {
+      flex-direction: column;
+      align-items: stretch;
+      gap: 0.35rem;
+    }
+
+    .menu a {
+      display: block;
+    }
   }
 </style>

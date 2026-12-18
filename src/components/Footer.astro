@@ -1,13 +1,50 @@
 ---
-// Footer.astro · Pie de página
-// Se puede usar JavaScript en el frontmatter: aquí calculamos el año.
+// Footer.astro · Pie de página (3 columnas en Grid)
+import { menuPrincipal } from "../data/navegacion.js";
+import { productos, crearSlug } from "../data/productos.js";
+
 const anio = new Date().getFullYear();
+const categorias = [...new Set(productos.map((p) => p.categoria))];
 ---
 
 <footer class="pie">
   <div class="contenedor-pie">
-    <p class="info-tienda">Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
-    <p class="derechos">&copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano</p>
+    <div class="columnas-pie">
+      <div>
+        <h3>Tienda</h3>
+        <ul>
+          {
+            menuPrincipal.map((item) => (
+              <li>
+                <a href={item.href}>{item.texto}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3>Categorías</h3>
+        <ul>
+          {
+            categorias.map((cat) => (
+              <li>
+                <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+
+      <div>
+        <h3>Tienda Austro</h3>
+        <p class="info-tienda">Precios en dólares · IVA 15 % incluido · Envíos dentro de Cuenca</p>
+      </div>
+    </div>
+
+    <p class="derechos">
+      &copy; {anio} Tienda Austro · Proyecto académico de Diseño Web · ITSP Sudamericano
+    </p>
   </div>
 </footer>
 
@@ -17,7 +54,7 @@ const anio = new Date().getFullYear();
     background: #1f1a17;
     color: #f5efe6;
     border-top: 3px solid #8b3a2b;
-    padding: 2rem 1.25rem;
+    padding: 2.25rem 1.25rem 1.75rem;
   }
 
   .contenedor-pie {
@@ -25,21 +62,55 @@ const anio = new Date().getFullYear();
     margin: 0 auto;
     display: flex;
     flex-direction: column;
-    align-items: center;
-    text-align: center;
-    gap: 0.55rem;
+    gap: 1.75rem;
+  }
+
+  .columnas-pie {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .pie h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1rem;
+    color: #ffffff;
+  }
+
+  .pie ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+  }
+
+  .pie a {
+    color: #cbbba8;
+    text-decoration: none;
+    font-size: 0.92rem;
+  }
+
+  .pie a:hover {
+    color: #ffffff;
+    text-decoration: underline;
   }
 
   .info-tienda {
     margin: 0;
-    font-size: 0.95rem;
+    font-size: 0.92rem;
     font-weight: 500;
-    color: #ffffff;
+    color: #cbbba8;
+    line-height: 1.5;
   }
 
   .derechos {
     margin: 0;
+    padding-top: 1.15rem;
+    border-top: 1px solid rgba(203, 187, 168, 0.2);
     font-size: 0.85rem;
     color: #cbbba8;
+    text-align: center;
   }
 </style>

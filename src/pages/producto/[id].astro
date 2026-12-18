@@ -1,21 +1,37 @@
 ---
 import Layout from "../../layouts/Layout.astro";
-import { productos } from "../../data/productos.js";
+import Migas from "../../components/Migas.astro";
+import { productos, crearSlug } from "../../data/productos.js";
 
 export function getStaticPaths() {
-  return productos.map((producto) => ({
+  return productos.map((producto, i) => ({
     params: { id: String(producto.id) },
-    props: { producto },
+    props: {
+      producto,
+      anterior: productos[i - 1] ?? null,
+      siguiente: productos[i + 1] ?? null,
+    },
   }));
 }
 
-const { producto } = Astro.props;
+const { producto, anterior, siguiente } = Astro.props;
+const categoriaSlug = crearSlug(producto.categoria);
+
+const pasos = [
+  { texto: "Inicio", href: "/" },
+  { texto: "Productos", href: "/productos" },
+  { texto: producto.categoria, href: `/categoria/${categoriaSlug}` },
+  { texto: producto.nombre },
+];
+
 const precioTexto = `$${producto.precio.toFixed(2)}`;
 const precioSinIvaTexto = `$${(producto.precio / 1.15).toFixed(2)}`;
 ---
 
 <Layout titulo={producto.nombre} descripcion={producto.descripcion}>
   <section class="detalle-producto">
+    <Migas pasos={pasos} />
+
     <a href="/productos" class="volver">← Volver a productos</a>
 
     <div class="ficha">
@@ -23,7 +39,7 @@ const precioSinIvaTexto = `$${(producto.precio / 1.15).toFixed(2)}`;
 
       <div class="info">
         <div class="badges">
-          <span class="etiqueta">{producto.categoria}</span>
+          <a href={`/categoria/${categoriaSlug}`} class="etiqueta">{producto.categoria}</a>
           {producto.destacado && <span class="etiqueta-destacado">Destacado</span>}
         </div>
 
@@ -36,6 +52,19 @@ const precioSinIvaTexto = `$${(producto.precio / 1.15).toFixed(2)}`;
         <button class="boton" type="button">Agregar</button>
       </div>
     </div>
+
+    <nav class="vecinos" aria-label="Navegación entre productos">
+      {anterior ? (
+        <a href={`/producto/${anterior.id}`}>← Anterior: {anterior.nombre}</a>
+      ) : (
+        <span />
+      )}
+      {siguiente ? (
+        <a href={`/producto/${siguiente.id}`}>Siguiente: {siguiente.nombre} →</a>
+      ) : (
+        <span />
+      )}
+    </nav>
   </section>
 </Layout>
 
@@ -84,6 +113,7 @@ const precioSinIvaTexto = `$${(producto.precio / 1.15).toFixed(2)}`;
     font-weight: 700;
     padding: 3px 10px;
     border-radius: 999px;
+    text-decoration: none;
   }
 
   .etiqueta-destacado {
@@ -114,4 +144,23 @@ const precioSinIvaTexto = `$${(producto.precio / 1.15).toFixed(2)}`;
     color: var(--suave);
     margin: 0 0 1.25rem;
   }
+
+  .vecinos {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+  }
+
+  .vecinos a {
+    color: var(--principal);
+    font-weight: 600;
+    text-decoration: none;
+  }
+
+  .vecinos a:hover {
+    text-decoration: underline;
+  }
 </style>
+```[cite: 17]

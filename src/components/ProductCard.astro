@@ -2,13 +2,16 @@
 // ProductCard.astro · Tarjeta REUTILIZABLE de producto
 const { id, nombre, categoria, precio, imagen, descripcion, destacado = false } = Astro.props;
 
+// Ruta ABSOLUTA (empieza con "/"): funciona desde cualquier página
+const enlace = `/producto/${id}`;
+
 // toFixed(2) siempre muestra dos decimales: 45 → "45.00"
 const precioTexto = `$${precio.toFixed(2)}`;
 const precioSinIvaTexto = `$${(precio / 1.15).toFixed(2)}`;
 ---
 
 <article class="tarjeta">
-  <a href={`/producto/${id}`} class="enlace-img">
+  <a href={enlace} class="enlace-img">
     <img src={imagen} alt={nombre} width="400" height="300" loading="lazy" />
   </a>
 
@@ -18,7 +21,7 @@ const precioSinIvaTexto = `$${(precio / 1.15).toFixed(2)}`;
       {destacado && <span class="etiqueta-destacado">Destacado</span>}
     </div>
 
-    <h3><a href={`/producto/${id}`}>{nombre}</a></h3>
+    <h3><a href={enlace}>{nombre}</a></h3>
     <p class="descripcion">{descripcion}</p>
 
     <div class="pie-tarjeta">
@@ -26,7 +29,10 @@ const precioSinIvaTexto = `$${(precio / 1.15).toFixed(2)}`;
         <strong class="precio">{precioTexto}</strong>
         <span class="precio-sin-iva">Sin IVA: {precioSinIvaTexto}</span>
       </div>
-      <button class="boton" type="button">Agregar</button>
+      <div class="acciones-tarjeta">
+        <a href={enlace} class="enlace-ver-mas">Ver más</a>
+        <button class="boton" type="button">Agregar</button>
+      </div>
     </div>
   </div>
 </article>
@@ -122,5 +128,22 @@ const precioSinIvaTexto = `$${(precio / 1.15).toFixed(2)}`;
   .precio-sin-iva {
     font-size: 0.8rem;
     color: var(--suave);
+  }
+
+  .acciones-tarjeta {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .enlace-ver-mas {
+    color: var(--principal);
+    font-weight: 700;
+    font-size: 0.9rem;
+    text-decoration: none;
+  }
+
+  .enlace-ver-mas:hover {
+    text-decoration: underline;
   }
 </style>

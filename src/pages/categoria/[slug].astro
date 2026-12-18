@@ -1,0 +1,83 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import ProductCard from "../../components/ProductCard.astro";
+import Sidebar from "../../components/Sidebar.astro";
+import Migas from "../../components/Migas.astro";
+import { productos, crearSlug } from "../../data/productos.js";
+
+const categoriasUnicas = [...new Set(productos.map((p) => p.categoria))];
+
+export function getStaticPaths() {
+  const cats = [...new Set(productos.map((p) => p.categoria))];
+  return cats.map((categoria) => ({
+    params: { slug: crearSlug(categoria) },
+    props: { categoria },
+  }));
+}
+
+const { categoria } = Astro.props;
+const slugActual = crearSlug(categoria);
+const deEsta = productos.filter((p) => p.categoria === categoria);
+
+const pasos = [
+  { texto: "Inicio", href: "/" },
+  { texto: "Productos", href: "/productos" },
+  { texto: categoria },
+];
+---
+
+<Layout title={categoria} descripcion={`Productos de la categoría ${categoria}`}>
+  <section class="categoria-pagina">
+    <Migas pasos={pasos} />
+
+    <div class="layout-categoria">
+      <Sidebar categorias={categoriasUnicas} activa={slugActual} />
+
+      <div class="contenido">
+        <h1>{categoria}</h1>
+        <p class="contador">Mostrando {deEsta.length} productos</p>
+
+        <div class="grilla">
+          {deEsta.map((producto) => <ProductCard {...producto} />)}
+        </div>
+      </div>
+    </div>
+  </section>
+</Layout>
+
+<style>
+  .categoria-pagina {
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+
+  .layout-categoria {
+    display: grid;
+    grid-template-columns: 240px 1fr;
+    gap: 1.75rem;
+    align-items: start;
+  }
+
+  .contenido h1 {
+    margin: 0 0 0.35rem;
+  }
+
+  .contador {
+    color: var(--suave);
+    margin: 0 0 1.25rem;
+  }
+
+  .grilla {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1.5rem;
+  }
+
+  @media (max-width: 768px) {
+    .layout-categoria {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>
+```[cite: 19]

@@ -1,0 +1,80 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+import { menuPrincipal } from "../data/navegacion.js";
+import { productos, crearSlug } from "../data/productos.js";
+
+const categorias = [...new Set(productos.map((p) => p.categoria))];
+const pasos = [{ texto: "Inicio", href: "/" }, { texto: "Mapa del sitio" }];
+---
+
+<Layout titulo="Mapa del sitio" descripcion="Estructura completa de Tienda Austro">
+  <section class="seccion">
+    <Migas pasos={pasos} />
+    <h1>Mapa del sitio</h1>
+
+    <ul class="arbol">
+      <li>
+        <a href="/">Inicio</a>
+        <ul>
+          {
+            menuPrincipal
+              .filter((item) => item.href !== "/")
+              .map((item) => (
+                <li>
+                  <a href={item.href}>{item.texto}</a>
+                </li>
+              ))
+          }
+          <li>
+            <a href="/productos">Productos</a>
+            <ul>
+              {
+                categorias.map((cat) => {
+                  const items = productos.filter((p) => p.categoria === cat);
+                  return (
+                    <li>
+                      <a href={`/categoria/${crearSlug(cat)}`}>{cat}</a>
+                      <ul>
+                        {
+                          items.map((prod) => (
+                            <li>
+                              <a href={`/producto/${prod.id}`}>{prod.nombre}</a>
+                            </li>
+                          ))
+                        }
+                      </ul>
+                    </li>
+                  );
+                })
+              }
+            </ul>
+          </li>
+        </ul>
+      </li>
+    </ul>
+  </section>
+</Layout>
+
+<style>
+  .seccion {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 2rem 1.25rem;
+  }
+
+  .arbol,
+  .arbol ul {
+    margin: 0.4rem 0 0.4rem 1.25rem;
+    line-height: 1.7;
+  }
+
+  .arbol a {
+    color: var(--principal, #8b3a2b);
+    text-decoration: none;
+  }
+
+  .arbol a:hover {
+    text-decoration: underline;
+  }
+</style>
