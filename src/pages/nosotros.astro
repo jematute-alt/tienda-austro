@@ -1,12 +1,20 @@
 ---
 import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
 import Beneficio from "../components/Beneficio.astro";
+
+const pasos = [
+  { texto: "Inicio", href: "/" },
+  { texto: "Nosotros" },
+];
 ---
 
 <Layout
   titulo="Nosotros"
   descripcion="Conoce la propuesta de Tienda Austro y nuestro catálogo"
 >
+  <Migas pasos={pasos} />
+
   <section class="nosotros">
     <h1>Nosotros</h1>
     <p class="intro">

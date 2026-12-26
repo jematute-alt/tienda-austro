@@ -1,0 +1,30 @@
+---
+import Layout from "../layouts/Layout.astro";
+import Migas from "../components/Migas.astro";
+
+const pasos = [
+  { texto: "Inicio", href: "/" },
+  { texto: "Contacto" },
+];
+---
+
+<Layout
+  titulo="Contacto"
+  descripcion="Canales de contacto y talleres artesanales del Austro ecuatoriano."
+>
+  <Migas pasos={pasos} />
+
+  <section>
+    <h1>Contacto</h1>
+    <p>
+      Escríbenos para pedidos especiales, cotizaciones de piezas artesanales o visitas a talleres en Cuenca,
+      Gualaceo, Chordeleg y Sígsig.
+    </p>
+
+    <ul>
+      <li><strong>Correo:</strong> contacto@tienda-austro.ec</li>
+      <li><strong>Ubicación:</strong> Cuenca, Azuay — Ecuador</li>
+      <li><strong>Horario:</strong> Lunes a sábado, 09:00 a 18:00</li>
+    </ul>
+  </section>
+</Layout>

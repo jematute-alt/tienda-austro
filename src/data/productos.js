@@ -89,6 +89,24 @@ export const productos = [
     descripcion: "Diseño compacto de pulso para uso diario cómodo.",
     destacado: false,
   },
+  {
+    id: 10,
+    nombre: "Fuente de barro esmaltado",
+    categoria: "Cerámica",
+    precio: 34.0,
+    imagen: "/img/fuentebarro.svg",
+    descripcion: "Pieza de mesa moldeada a mano con esmalte terracota del Austro.",
+    destacado: false,
+  },
+  {
+    id: 11,
+    nombre: "Ruana de lana tejida",
+    categoria: "Textiles",
+    precio: 52.0,
+    imagen: "/img/ruanalana.svg",
+    descripcion: "Abrigo tradicional tejido en telar para clima frío de altura.",
+    destacado: false,
+  },
 ];
 
 export function crearSlug(texto = "") {
